@@ -5,19 +5,19 @@ APP_PATH = "app.py"
 with open(APP_PATH, "r", encoding="utf-8") as f:
     code = f.read()
 
-# Yedek al (Önceki ayarların her zaman güvende kalsın)
+# Create a backup (so previous settings always stay safe)
 with open("app_backup_before_speed.py", "w", encoding="utf-8") as f:
     f.write(code)
 
-# 1. device_map="auto" -> doğrudan RTX 5060 GPU'ya kilitle (RAM taşmasını ve yavaşlığı bitirir)
+# 1. device_map="auto" -> lock directly to RTX 5060 GPU (eliminates RAM overflow and slowdown)
 code = code.replace('device_map="auto"', 'device_map={"": 0}')
 code = code.replace("device_map='auto'", 'device_map={"": 0}')
 
-# 2. Üretim hızını 4 kat artıran ve doğruluğu koruyan deterministik üretim ayarları
+# 2. Deterministic generation settings that increase speed by 4x while preserving accuracy
 code = re.sub(r"max_new_tokens\s*=\s*\d+", "max_new_tokens=420", code)
 code = re.sub(r"do_sample\s*=\s*True", "do_sample=False", code)
 
-# 3. Türkçe kelimeleri hisse sanmayı önleyen ve şirket isimlerini doğru koda çeviren akıllı çözücü
+# 3. Smart resolver that prevents mistaking Turkish words for stocks and maps company names to the correct ticker
 smart_resolver_block = '''
 # --- AKILLI SEMBOL & HIZ OPTİMİZASYONU ---
 TR_STOP_WORDS = {
@@ -73,7 +73,7 @@ def resolve_smart_tickers(text_input):
 if "resolve_smart_tickers" not in code:
     code = smart_resolver_block + "\n" + code
 
-# Eski regex hisse yakalayıcılarını akıllı çözücüye yönlendir
+# Redirect old regex ticker matchers to the smart resolver
 code = re.sub(
     r"re\.findall\(\s*r?['\"]\\b\[A-Z\][^)]+\)",
     "resolve_smart_tickers(message if 'message' in locals() else user_input if 'user_input' in locals() else query if 'query' in locals() else '')",
