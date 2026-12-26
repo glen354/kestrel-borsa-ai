@@ -12,7 +12,7 @@ OUTPUT_JSONL = "borsa_vision_dataset_v2.jsonl"
 CHART_DIR = "grafikler_v2"
 os.makedirs(CHART_DIR, exist_ok=True)
 
-# Genişletilmiş hisse listesi (ABD Teknoloji/Yarı İletken + BIST Sanayi/Bankacılık/Havacılık)
+# Expanded stock list (US Tech/Semiconductors + BIST Industrials/Banking/Aviation)
 TICKERS = [
     ("NVDA", "NVIDIA"),
     ("AAPL", "Apple"),
@@ -30,7 +30,7 @@ TICKERS = [
     ("YKBNK.IS", "Yapı Kredi Bankası")
 ]
 
-# 13 Zaman Dilimi ve her biri için gerçek pencere uzunluğu (bars)
+# 13 Timeframes and actual window length (bars) for each
 TIMEFRAMES = [
     ("1m", "1 Dakikalık", "1d", "1m", 75),
     ("5m", "5 Dakikalık", "5d", "5m", 75),
@@ -47,7 +47,7 @@ TIMEFRAMES = [
     ("10y", "10 Yıllık (120 Ay)", "10y", "1mo", 120),
 ]
 
-# TradingView standart renk paleti
+# TradingView standard color palette
 tv_marketcolors = mpf.make_marketcolors(
     up="#26a69a",
     down="#ef5350",
@@ -122,7 +122,7 @@ for ticker, name in TICKERS:
                 print(f"   [DOĞRULAMA] {ticker} | Tarih: {last_date} | Son Kapanış: {last_close:.2f} {currency} | RSI(14): {last_rsi:.1f}")
                 verified_daily = True
 
-            # Alt panel RSI(14) ve 30/70 referans çizgileri
+            # Lower panel RSI(14) and 30/70 reference lines
             add_plots = [
                 mpf.make_addplot(df_plot["RSI"], panel=2, color="#7e57c2", width=1.3, ylabel="RSI(14)", ylim=(0, 100)),
                 mpf.make_addplot([70]*len(df_plot), panel=2, color="#ef5350", linestyle="--", width=0.8),
@@ -147,7 +147,7 @@ for ticker, name in TICKERS:
             )
             chart_count += 1
 
-            # Uzman teknik yorum çıktısı oluştur
+            # Generate expert technical analysis output
             trend_yorum = "yükseliş eğiliminde (boğa kontrolü)" if change_pct >= 0 else "satış baskısı altında (ayı kontrolü)"
             rsi_yorum = (
                 "aşırı alım bölgesinde (70 üzeri, kâr realizasyonu riski)" if last_rsi >= 70
@@ -178,7 +178,7 @@ for ticker, name in TICKERS:
 
 print(f"\n2/3: Toplam {chart_count} adet TradingView + RSI panelli YENİ grafik '{CHART_DIR}' klasörüne çizildi.")
 
-# Eski metin verilerini (borsa_vision_dataset.jsonl içindeki görselsiz satırları) dahil et
+# Include old text data (rows without images in borsa_vision_dataset.jsonl)
 text_records = []
 if os.path.exists("borsa_vision_dataset.jsonl"):
     with open("borsa_vision_dataset.jsonl", "r", encoding="utf-8") as f:
