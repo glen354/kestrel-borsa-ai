@@ -45,6 +45,9 @@
 
 ## License
 
-Copyright (c) 2026 glen354. **All Rights Reserved.**
+Copyright (c) 2026 glen354.
 
-This repository is source-available for viewing and personal, non-commercial educational or research evaluation only. **Any commercial use, productization, or revenue-generating derivative work requires a separate written commercial license agreement** (including royalty or revenue-share terms) with the copyright holder. See the [LICENSE](LICENSE) file for details.
+- **Non-Commercial Use:** Free to download, copy, modify, build upon, and share for personal, educational, research, or other non-commercial purposes (keeping the copyright and license notice intact).
+- **Commercial Use:** Selling, monetizing, or building revenue-generating products/services based on this code requires a **separate written commercial license agreement** (including royalty or revenue-share terms) with the copyright holder.
+
+See the [LICENSE](LICENSE) file for full terms.
