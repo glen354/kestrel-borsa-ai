@@ -27,7 +27,7 @@
 - `test_model.py` — Model inference test script
 - `borsa_dataset.jsonl`, `borsa_vision_dataset.jsonl`, `borsa_vision_dataset_v2.jsonl`, `train_dataset.jsonl` — Training datasets
 - `requirements.txt` — Python dependencies
-- `app_backup_before_speed.py`, `fast_patch.py`, `fix_clean.py` — Backup and utility patch scripts
+- `legacy/` — Backup and utility patch scripts (`app_backup_before_speed.py`, `fast_patch.py`, `fix_clean.py`)
 
 > **Note:** Virtual environments (`venv_qlora/`), trained LoRA weights (`my_borsa_lora_model/`, `my_borsa_vision_lora/`, `my_borsa_vision_lora_v2/`, `borsa_deepseek_qlora/`), intermediate checkpoints, and generated chart folders (`grafikler/`, `grafikler_v2/`) are excluded via `.gitignore`.
 
