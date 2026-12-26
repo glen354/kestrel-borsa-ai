@@ -1,6 +1,6 @@
 import json
 
-# KestreL AI - QLoRA İleri Düzey Finansal Eğitim Veri Seti
+# KestreL AI - QLoRA Advanced Financial Training Dataset
 advanced_dataset = [
     {
         "instruction": "THYAO teknik analizi ve direnç seviyeleri nedir?",
@@ -54,7 +54,7 @@ advanced_dataset = [
     }
 ]
 
-# train_dataset.jsonl olarak diske kaydetme
+# Save to disk as train_dataset.jsonl
 with open("train_dataset.jsonl", "w", encoding="utf-8") as f:
     for item in advanced_dataset:
         f.write(json.dumps(item, ensure_ascii=False) + "\n")
