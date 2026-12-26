@@ -7,8 +7,9 @@ os.environ["TRANSFORMERS_OFFLINE"] = "1"
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 from peft import PeftModel
 
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_MODEL_ID = "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
-LORA_PATH = "./my_borsa_lora_model"
+LORA_PATH = os.path.join(BASE_DIR, "my_borsa_lora_model")
 
 print("1/3: Ana model (DeepSeek-R1) yükleniyor...")
 bnb_config = BitsAndBytesConfig(
