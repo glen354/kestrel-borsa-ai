@@ -1,11 +1,12 @@
 import base64
 import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 1. Read KestreL.png
 png_b64 = ""
 for fname in ["KestreL.png", "kestrel.png", "Kestrel.png"]:
-    if os.path.exists(fname):
-        with open(fname, "rb") as f:
+    if os.path.exists(os.path.join(BASE_DIR, fname)):
+        with open(os.path.join(BASE_DIR, fname), "rb") as f:
             png_b64 = base64.b64encode(f.read()).decode("utf-8")
         break
 
@@ -305,6 +306,6 @@ html_content = r'''<!DOCTYPE html>
 </html>
 '''
 final_html = html_content.replace("PNG_PLACEHOLDER", png_b64)
-with open("frontend_ui.html", "w", encoding="utf-8") as f:
+with open(os.path.join(BASE_DIR, "frontend_ui.html"), "w", encoding="utf-8") as f:
     f.write(final_html)
 print("BAŞARILI: Stil menüsündeki kaydırma çubuğu gizlendi!")
