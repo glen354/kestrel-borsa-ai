@@ -31,7 +31,7 @@ with open(DATASET_PATH, "r", encoding="utf-8") as f:
             else:
                 text_rows.append(item)
 
-# 182 yeni grafiğin yarısı (91 adet - 14 hisse ve 13 periyodun tamamını dengeli kapsar) + 65 metin = 156 örnek
+# Half of the 182 new charts (91 items - evenly covers all 14 stocks and 13 periods) + 65 text = 156 samples
 selected_data = text_rows + img_rows[::2]
 dataset = Dataset.from_list(selected_data)
 print(f"Toplam {len(dataset)} eğitim örneği hazırlandı ({len(img_rows[::2])} TradingView+RSI görseli + {len(text_rows)} metin).")
@@ -62,7 +62,7 @@ for name, param in base_model.named_parameters():
     if "visual" in name:
         param.requires_grad = False
 
-# 1. turda eğitilen mevcut LoRA ağırlıklarını yükle ve üzerine devam et
+# Load the existing LoRA weights trained in round 1 and continue training on top of them
 if os.path.exists(PREV_LORA_PATH) and os.path.exists(os.path.join(PREV_LORA_PATH, "adapter_config.json")):
     print("1. Tur LoRA ağırlıkları bulundu! Üzerine 2. tur TradingView + RSI eğitimi ekleniyor...")
     model = PeftModel.from_pretrained(base_model, PREV_LORA_PATH, is_trainable=True)
