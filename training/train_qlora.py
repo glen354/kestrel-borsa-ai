@@ -12,7 +12,8 @@ from peft import LoraConfig
 from trl import SFTTrainer
 
 MODEL_ID = "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
-DATASET_PATH = "borsa_dataset.jsonl"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATASET_PATH = os.path.join(BASE_DIR, "datasets", "borsa_dataset.jsonl")
 
 # 1. 4-bit Quantization Setup
 bnb_config = BitsAndBytesConfig(
@@ -58,7 +59,7 @@ def format_prompts(example):
 
 # 4. Balanced Training Parameters
 training_args = TrainingArguments(
-    output_dir="./borsa_deepseek_qlora",
+    output_dir=os.path.join(BASE_DIR, "borsa_deepseek_qlora"),
     per_device_train_batch_size=1,
     gradient_accumulation_steps=2,
     learning_rate=2e-4,
@@ -83,7 +84,7 @@ trainer.train()
 
 # 6. Saving
 print("4/5: Model kaydediliyor...")
-trainer.model.save_pretrained("./my_borsa_lora_model")
-tokenizer.save_pretrained("./my_borsa_lora_model")
+trainer.model.save_pretrained(os.path.join(BASE_DIR, "my_borsa_lora_model"))
+tokenizer.save_pretrained(os.path.join(BASE_DIR, "my_borsa_lora_model"))
 
 print("5/5: İŞLEM TAMAMLANDI! Model 'my_borsa_lora_model' klasörüne kaydedildi.")
