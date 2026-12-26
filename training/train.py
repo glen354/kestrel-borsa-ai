@@ -14,8 +14,9 @@ from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 MODEL_ID = "Qwen/Qwen2-VL-7B-Instruct"
-DATASET_PATH = "train_dataset.jsonl"
-OUTPUT_DIR = "./my_borsa_vision_lora"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATASET_PATH = os.path.join(BASE_DIR, "datasets", "train_dataset.jsonl")
+OUTPUT_DIR = os.path.join(BASE_DIR, "my_borsa_vision_lora")
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, trust_remote_code=True)
 if tokenizer.pad_token is None:
