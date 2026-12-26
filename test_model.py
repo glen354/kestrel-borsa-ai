@@ -19,8 +19,6 @@ bnb_config = BitsAndBytesConfig(
 )
 
 tokenizer = AutoTokenizer.from_pretrained(BASE_MODEL_ID)
-if tokenizer.pad_token is None:
-    tokenizer.pad_token = tokenizer.eos_token
 base_model = AutoModelForCausalLM.from_pretrained(
     BASE_MODEL_ID,
     quantization_config=bnb_config,
@@ -45,8 +43,7 @@ def sor_borsa_ai(prompt_text):
         top_p=0.95,
         do_sample=True,
         repetition_penalty=1.15, # Kelime ve harf tekrarlarını engeller
-        eos_token_id=tokenizer.eos_token_id,
-        pad_token_id=tokenizer.pad_token_id
+        eos_token_id=tokenizer.eos_token_id
     )
     
     response = tokenizer.decode(outputs[0], skip_special_tokens=False)

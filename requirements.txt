@@ -14,8 +14,3 @@ peft
 bitsandbytes
 qwen-vl-utils
 matplotlib
-datasets
-trl
-mplfinance
-pandas
-accelerate
