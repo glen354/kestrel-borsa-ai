@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="KestreL.png" alt="KestreL Logo" width="220" />
+</p>
+
 # KestreL — Stock & Finance AI (Prototype)
 
 **KestreL** is a multimodal (vision, audio, and text) AI assistant prototype built for Turkish finance and stock market analysis. It combines **Qwen2-VL-7B-Instruct + LoRA**, **Faster-Whisper**, **Edge-TTS**, **yfinance**, and **FastAPI** to interpret stock charts, fundamental indicators, and news feeds.
@@ -23,6 +27,7 @@
 - `test_model.py` — Model inference test script
 - `borsa_dataset.jsonl`, `borsa_vision_dataset.jsonl`, `borsa_vision_dataset_v2.jsonl`, `train_dataset.jsonl` — Training datasets
 - `requirements.txt` — Python dependencies
+- `app_backup_before_speed.py`, `fast_patch.py`, `fix_clean.py` — Backup and utility patch scripts
 
 > **Note:** Virtual environments (`venv_qlora/`), trained LoRA weights (`my_borsa_lora_model/`, `my_borsa_vision_lora/`, `my_borsa_vision_lora_v2/`, `borsa_deepseek_qlora/`), intermediate checkpoints, and generated chart folders (`grafikler/`, `grafikler_v2/`) are excluded via `.gitignore`.
 
@@ -32,8 +37,12 @@
    ```bash
    pip install -r requirements.txt
    ```
-2. Make sure the trained LoRA adapter directory (`./my_borsa_vision_lora`) is placed in the project root.
+2. Make sure the trained LoRA adapter directory (`./my_borsa_vision_lora` or `./my_borsa_vision_lora_v2` after round 2) is placed in the project root.
 3. Start the application:
    ```bash
    python app.py
    ```
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
