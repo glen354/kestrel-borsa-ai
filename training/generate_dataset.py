@@ -1,4 +1,6 @@
+import os
 import json
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # KestreL AI - QLoRA Advanced Financial Training Dataset
 advanced_dataset = [
@@ -55,7 +57,8 @@ advanced_dataset = [
 ]
 
 # Save to disk as train_dataset.jsonl
-with open("train_dataset.jsonl", "w", encoding="utf-8") as f:
+os.makedirs(os.path.join(BASE_DIR, "datasets"), exist_ok=True)
+with open(os.path.join(BASE_DIR, "datasets", "train_dataset.jsonl)", "w", encoding="utf-8") as f:
     for item in advanced_dataset:
         f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
