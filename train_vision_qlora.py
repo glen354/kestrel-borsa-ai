@@ -15,7 +15,7 @@ from qwen_vl_utils import process_vision_info
 BASE_MODEL_ID = "Qwen/Qwen2-VL-7B-Instruct"
 DATASET_PATH = "borsa_vision_dataset_v2.jsonl"
 PREV_LORA_PATH = "./my_borsa_vision_lora"
-OUTPUT_DIR = "./my_borsa_vision_lora"
+OUTPUT_DIR = "./my_borsa_vision_lora_v2"
 
 print("1/5: v2 TradingView + RSI Veri Seti yükleniyor...")
 
@@ -49,7 +49,7 @@ base_model = Qwen2VLForConditionalGeneration.from_pretrained(
     BASE_MODEL_ID,
     quantization_config=bnb_config,
     device_map={"": 0},
-    torch_dtype=torch.bfloat16
+    dtype=torch.bfloat16
 )
 
 min_pixels = 144 * 28 * 28
@@ -70,7 +70,7 @@ else:
     lora_config = LoraConfig(
         r=8,
         lora_alpha=16,
-        target_modules=["q_proj", "v_proj"],
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
         lora_dropout=0.05,
         bias="none",
         task_type="CAUSAL_LM"
@@ -114,7 +114,7 @@ def collate_fn(examples):
         images=images if len(images) > 0 else None,
         padding=True,
         truncation=True,
-        max_length=400,
+        max_length=1024,
         return_tensors="pt"
     )
 
@@ -123,6 +123,15 @@ def collate_fn(examples):
 
     image_token_id = processor.tokenizer.convert_tokens_to_ids("<|image_pad|>")
     labels[labels == image_token_id] = -100
+
+    # Compute loss only on assistant response tokens
+    assistant_marker = processor.tokenizer.encode("<|im_start|>assistant\n", add_special_tokens=False)
+    for i in range(labels.size(0)):
+        ids = batch["input_ids"][i].tolist()
+        for j in range(len(ids) - len(assistant_marker) + 1):
+            if ids[j:j + len(assistant_marker)] == assistant_marker:
+                labels[i, :j + len(assistant_marker)] = -100
+                break
 
     batch["labels"] = labels
     return batch
