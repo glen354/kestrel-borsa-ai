@@ -45,4 +45,6 @@
 
 ## License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+Copyright (c) 2026 glen354. **All Rights Reserved.**
+
+This repository is source-available for viewing and personal, non-commercial educational or research evaluation only. **Any commercial use, productization, or revenue-generating derivative work requires a separate written commercial license agreement** (including royalty or revenue-share terms) with the copyright holder. See the [LICENSE](LICENSE) file for details.
