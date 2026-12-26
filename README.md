@@ -1,38 +1,39 @@
-# KestreL — Borsa AI (Prototip)
+# KestreL — Stock & Finance AI (Prototype)
 
-**KestreL**, Türkçe finans ve borsa analizi için geliştirilmiş çok modlu (görsel, ses ve metin) bir yapay zeka asistanı prototipidir. **Qwen2-VL-7B-Instruct + LoRA**, **Faster-Whisper**, **Edge-TTS**, **yfinance** ve **FastAPI** altyapısını bir araya getirerek hisse senedi grafikleri, temel göstergeler ve haber akışlarını yorumlar.
+**KestreL** is a multimodal (vision, audio, and text) AI assistant prototype built for Turkish finance and stock market analysis. It combines **Qwen2-VL-7B-Instruct + LoRA**, **Faster-Whisper**, **Edge-TTS**, **yfinance**, and **FastAPI** to interpret stock charts, fundamental indicators, and news feeds.
 
-> **Durum:** Prototip (Erken Aşama Geliştirme)
-> **Uyarı:** Bu proje yalnızca eğitim ve araştırma amaçlı bir prototiptir. Üretilen analizler **yatırım tavsiyesi değildir (YTD)**.
+> **Status:** Prototype (Early-Stage Development)
+> **Disclaimer:** This project is strictly a prototype for educational and research purposes. Generated analyses are **not investment advice**.
 
-## Özellikler
+## Features
 
-- **Çok Modlu Analiz:** Grafik görselleri, PDF/bilanço belgeleri ve metin sorularını birlikte işler.
-- **10 Farklı Analist Personası:** Standart/Profesyonel, Sert Analist, Temkinli & Defansif, Makro Uzmanı, Değer Yatırımcısı (Buffett Tarzı), Skalp & Momentumcu, Sorgulatan Eğitmen, Kinci Realist, Kantitatif Analist ve Teknoloji Vizyoneri.
-- **Canlı Piyasa ve Haber Akışı:** `yfinance` verileri ve çoklu RSS haber kaynakları ile 13 zaman diliminde teknik/temel değerlendirme.
-- **Sesli Etkileşim:** `faster-whisper` ile ses tanıma ve `edge-tts` (`tr-TR-AhmetNeural`) ile sesli yanıt.
-- **Özel Web Arayüzü:** Sohbet geçmişi, oturum sabitleme/yeniden adlandırma/dışa aktarma, görsel yükleme ve kamera desteği sunan `frontend_ui.html` arayüzü.
+- **Multimodal Analysis:** Processes chart images, PDF/financial statements, and text prompts together.
+- **10 Analyst Personas:** Standard/Professional, Strict Analyst, Cautious & Defensive, Macro Expert, Value Investor (Buffett Style), Scalp & Momentum Trader, Socratic Educator, Cynical Realist, Quantitative Analyst, and Tech Visionary.
+- **Live Market & News Feed:** Technical and fundamental evaluation across 13 timeframes using `yfinance` data and multiple RSS news sources.
+- **Voice Interaction:** Speech recognition with `faster-whisper` and voice output with `edge-tts` (`tr-TR-AhmetNeural`).
+- **Custom Web Interface:** `frontend_ui.html` interface with chat history, session pinning/renaming/exporting, image upload, and camera support.
 
-## Proje Yapısı
+## Project Structure
 
-- `app.py` — FastAPI arka ucu, model yükleme ve analiz servisi
-- `frontend_ui.html` — Özel web arayüzü
-- `KestreL.png` — Proje logosu/görseli
-- `create_dataset.py`, `generate_dataset.py`, `generate_chart_dataset.py` — Veri seti hazırlama betikleri
-- `train.py`, `train_qlora.py`, `train_vision_qlora.py` — QLoRA/LoRA eğitim betikleri
-- `test_model.py` — Model test betiği
-- `borsa_dataset.jsonl`, `borsa_vision_dataset.jsonl`, `borsa_vision_dataset_v2.jsonl`, `train_dataset.jsonl` — Eğitim veri setleri
+- `app.py` — FastAPI backend, model loading, and analysis service
+- `frontend_ui.html` — Custom web interface
+- `KestreL.png` — Project logo
+- `create_dataset.py`, `generate_dataset.py`, `generate_chart_dataset.py` — Dataset preparation scripts
+- `train.py`, `train_qlora.py`, `train_vision_qlora.py` — QLoRA/LoRA training scripts
+- `test_model.py` — Model inference test script
+- `borsa_dataset.jsonl`, `borsa_vision_dataset.jsonl`, `borsa_vision_dataset_v2.jsonl`, `train_dataset.jsonl` — Training datasets
+- `requirements.txt` — Python dependencies
 
-> **Not:** Sanal ortam (`venv_qlora/`), eğitilmiş LoRA ağırlıkları (`my_borsa_lora_model/`, `my_borsa_vision_lora/`, `borsa_deepseek_qlora/`), ara checkpoint klasörleri ve üretilen grafik görselleri (`grafikler/`, `grafikler_v2/`) boyutları nedeniyle `.gitignore` ile depo dışında tutulmuştur.
+> **Note:** Virtual environments (`venv_qlora/`), trained LoRA weights (`my_borsa_lora_model/`, `my_borsa_vision_lora/`, `my_borsa_vision_lora_v2/`, `borsa_deepseek_qlora/`), intermediate checkpoints, and generated chart folders (`grafikler/`, `grafikler_v2/`) are excluded via `.gitignore`.
 
-## Kurulum (Yerel)
+## Local Setup
 
-1. Bağımlılıkları yükleyin:
+1. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-2. Eğitilmiş LoRA adaptör klasörünün (`./my_borsa_vision_lora`) proje kök dizininde bulunduğundan emin olun.
-3. Uygulamayı başlatın:
+2. Make sure the trained LoRA adapter directory (`./my_borsa_vision_lora`) is placed in the project root.
+3. Start the application:
    ```bash
    python app.py
    ```
