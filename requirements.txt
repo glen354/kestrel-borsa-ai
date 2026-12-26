@@ -1,0 +1,16 @@
+torch
+numpy
+pymupdf
+yfinance
+feedparser
+gradio
+edge-tts
+uvicorn
+fastapi
+python-multipart
+faster-whisper
+transformers
+peft
+bitsandbytes
+qwen-vl-utils
+matplotlib
