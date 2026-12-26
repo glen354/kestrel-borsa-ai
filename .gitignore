@@ -1,25 +1,25 @@
-# Sanal ortamlar
+# Virtual environments
 venv/
 venv_qlora/
 .venv/
 
-# Model ağırlıkları ve ara checkpoint'ler
+# Model weights and intermediate checkpoints
 my_borsa_lora_model/
 my_borsa_vision_lora/
 my_borsa_vision_lora_v2/
 borsa_deepseek_qlora/
 checkpoints_vision_v2/
 
-# Üretilen grafik görselleri
+# Generated chart images
 grafikler/
 grafikler_v2/
 
-# Python önbellek
+# Python cache
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Ortam ve sistem dosyaları
+# Environment and system files
 .env
 .DS_Store
 Thumbs.db
