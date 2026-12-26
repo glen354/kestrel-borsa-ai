@@ -58,14 +58,17 @@ model.print_trainable_parameters()
 dataset = load_dataset("json", data_files=DATASET_PATH, split="train")
 
 def format_and_tokenize(batch):
+    inputs = batch.get("input", [""] * len(batch["instruction"]))
     prompts = [
-        f"<|im_start|>user\n{inst}<|im_end|>\n<|im_start|>assistant\n{out}<|im_end|>"
-        for inst, out in zip(batch["instruction"], batch["output"])
+        f"<|im_start|>user\n{inp}\n{inst}<|im_end|>\n<|im_start|>assistant\n{out}<|im_end|>"
+        if inp and inp.strip()
+        else f"<|im_start|>user\n{inst}<|im_end|>\n<|im_start|>assistant\n{out}<|im_end|>"
+        for inst, inp, out in zip(batch["instruction"], inputs, batch["output"])
     ]
     return tokenizer(
         prompts,
         truncation=True,
-        max_length=256,
+        max_length=512,
         padding="max_length",
     )
 
