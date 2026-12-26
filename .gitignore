@@ -1,32 +1,25 @@
-# Python & Sanal Ortam
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-venv_qlora/
+# Sanal ortamlar
 venv/
+venv_qlora/
 .venv/
-env/
 
-# Model Ağırlıkları ve Checkpoint Klasörleri (Büyük dosyalar)
-checkpoints_vision/
-checkpoints_vision_v2/
-vision_checkpoints/
-borsa_deepseek_qlora/
+# Model ağırlıkları ve ara checkpoint'ler
 my_borsa_lora_model/
 my_borsa_vision_lora/
-*.safetensors
-*.bin
-*.pt
-*.pth
+my_borsa_vision_lora_v2/
+borsa_deepseek_qlora/
+checkpoints_vision_v2/
 
-# Oluşturulan Grafik Veri Setleri
+# Üretilen grafik görselleri
 grafikler/
 grafikler_v2/
 
-# Yedek / Geçici Dosyalar ve Gizli Değişkenler
+# Python önbellek
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ortam ve sistem dosyaları
 .env
-*.log
-app_backup_before_speed.py
 .DS_Store
 Thumbs.db
