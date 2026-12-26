@@ -50,7 +50,7 @@ advanced_dataset = [
     {
         "instruction": "Yapay zeka çip kısıtlamaları teknoloji hisselerini nasıl etkiler?",
         "input": "Stil: Teknoloji Vizyoneri",
-        "output": "KestreL Analiz:\n\n• **Paradigma Dönüşümü:** Geleneksel endüstriler yavaşlarken veri merkezi ve yapay zeka altyapı yatırımları küresel ekonominin omurgasını oluşturuyor.\n• **Fırsat:** Çip tedarik zincirindeki jeopolitik riskler kısa vadeli dalgalanma yaratsa دا, bulut ve AI entegrasyonu yüksek şirketler uzun vadeli büyümenin ana motorudur."
+        "output": "KestreL Analiz:\n\n• **Paradigma Dönüşümü:** Geleneksel endüstriler yavaşlarken veri merkezi ve yapay zeka altyapı yatırımları küresel ekonominin omurgasını oluşturuyor.\n• **Fırsat:** Çip tedarik zincirindeki jeopolitik riskler kısa vadeli dalgalanma yaratsa da, bulut ve AI entegrasyonu yüksek şirketler uzun vadeli büyümenin ana motorudur."
     }
 ]
 
