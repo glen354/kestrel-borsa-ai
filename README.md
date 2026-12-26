@@ -17,9 +17,10 @@
 
 - `app.py` — FastAPI arka ucu, model yükleme ve analiz servisi
 - `frontend_ui.html` — Özel web arayüzü
-- `KestreL.png` — Proje logosu/görseli
+- `KestreL.jpg` — Proje logosu/görseli
 - `create_dataset.py`, `generate_dataset.py`, `generate_chart_dataset.py` — Veri seti hazırlama betikleri
-- `train.py`, `train_qlora.py`, `train_vision_qlora.py` — QLoRA/LoRA eğitim betikleri
+- `train.py`, `train_vision_qlora.py` — Qwen2-VL-7B LoRA/QLoRA eğitim betikleri
+- `train_qlora.py` — Önceki metin tabanlı DeepSeek-R1-Distill-Llama-8B QLoRA eğitim betiği
 - `test_model.py` — Model test betiği
 - `borsa_dataset.jsonl`, `borsa_vision_dataset.jsonl`, `borsa_vision_dataset_v2.jsonl`, `train_dataset.jsonl` — Eğitim veri setleri
 
@@ -31,7 +32,7 @@
    ```bash
    pip install -r requirements.txt
    ```
-2. Eğitilmiş LoRA adaptör klasörünün (`./my_borsa_vision_lora`) proje kök dizininde bulunduğundan emin olun.
+2. Eğitilmiş LoRA adaptör klasörünün (`./my_borsa_vision_lora` veya 2. tur sonrası `./my_borsa_vision_lora_v2`) proje kök dizininde bulunduğundan emin olun.
 3. Uygulamayı başlatın:
    ```bash
    python app.py
