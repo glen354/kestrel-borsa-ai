@@ -13,9 +13,10 @@ from peft import PeftModel, LoraConfig, get_peft_model, prepare_model_for_kbit_t
 from qwen_vl_utils import process_vision_info
 
 BASE_MODEL_ID = "Qwen/Qwen2-VL-7B-Instruct"
-DATASET_PATH = "borsa_vision_dataset_v2.jsonl"
-PREV_LORA_PATH = "./my_borsa_vision_lora"
-OUTPUT_DIR = "./my_borsa_vision_lora_v2"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATASET_PATH = os.path.join(BASE_DIR, "datasets", "borsa_vision_dataset_v2.jsonl")
+PREV_LORA_PATH = os.path.join(BASE_DIR, "my_borsa_vision_lora")
+OUTPUT_DIR = os.path.join(BASE_DIR, "my_borsa_vision_lora_v2")
 
 print("1/5: v2 TradingView + RSI Veri Seti yükleniyor...")
 
@@ -92,8 +93,10 @@ def collate_fn(examples):
         img_path = ex.get("image", None)
 
         user_content = []
-        if img_path and os.path.exists(img_path):
-            user_content.append({"type": "image", "image": img_path})
+      if img_path:
+          full_img_path = img_path if os.path.isabs(img_path) else os.path.join(BASE_DIR, img_path)
+          if os.path.exists(full_img_path):
+              user_content.append({"type": "image", "image": full_img_path})
         user_content.append({"type": "text", "text": user_txt})
 
         messages = [
@@ -137,7 +140,7 @@ def collate_fn(examples):
     return batch
 
 training_args = TrainingArguments(
-    output_dir="./checkpoints_vision_v2",
+    output_dir=os.path.join(BASE_DIR, "checkpoints_vision_v2"),
     num_train_epochs=1,
     per_device_train_batch_size=1,
     gradient_accumulation_steps=2,
