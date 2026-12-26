@@ -1,4 +1,7 @@
 import json
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 dataset = [
     {
@@ -28,7 +31,8 @@ dataset = [
     }
 ]
 
-with open("train_dataset.jsonl", "w", encoding="utf-8") as f:
+os.makedirs(os.path.join(BASE_DIR, "datasets"), exist_ok=True)
+with open(os.path.join(BASE_DIR, "datasets", "train_dataset.jsonl"), "w", encoding="utf-8") as f:
     for item in dataset:
         f.write(json.dumps(item, ensure_ascii=False) + "\n")
 
