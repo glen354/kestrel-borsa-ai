@@ -1,12 +1,14 @@
 import re
+import os
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-APP_PATH = "app.py"
+APP_PATH = os.path.join(BASE_DIR, "app.py")
 
 with open(APP_PATH, "r", encoding="utf-8") as f:
     code = f.read()
 
 # Create a backup (so previous settings always stay safe)
-with open("app_backup_before_speed.py", "w", encoding="utf-8") as f:
+with open(os.path.join(BASE_DIR, "legacy", "app_backup_before_speed.py"), "w", encoding="utf-8") as f:
     f.write(code)
 
 # 1. device_map="auto" -> lock directly to RTX 5060 GPU (eliminates RAM overflow and slowdown)
