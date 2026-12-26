@@ -13,7 +13,7 @@ from transformers import Qwen2VLForConditionalGeneration, AutoProcessor, BitsAnd
 from peft import PeftModel
 from qwen_vl_utils import process_vision_info
 
-# Ayarlar
+# Settings
 BASE_MODEL_ID = "Qwen/Qwen2-VL-7B-Instruct"
 LORA_PATH = "./my_borsa_vision_lora"
 TTS_VOICE = "tr-TR-AhmetNeural"
@@ -87,7 +87,7 @@ def fetch_multi_source_news(symbol, company_name):
     news_items = []
     seen_titles = set()
 
-    # 1. Kaynak: Yahoo Finance API Haberleri
+    # Source 1: Yahoo Finance API News
     try:
         yf_news = yf.Ticker(symbol).news or []
         for item in yf_news[:5]:
@@ -100,7 +100,7 @@ def fetch_multi_source_news(symbol, company_name):
     except Exception:
         pass
 
-    # 2. Kaynak: Çoklu RSS Haber Akışları (Global + Türkiye Finans Kaynakları)
+    # Source 2: Multiple RSS News Feeds (Global + Turkey Finance Sources)
     rss_urls = [
         ("Google News Global", f"https://news.google.com/rss/search?q={encoded_query}&hl=en-US&gl=US&ceid=US:en"),
         ("Google News Finans TR", f"https://news.google.com/rss/search?q={encoded_tr}&hl=tr&gl=TR&ceid=TR:tr"),
@@ -133,7 +133,7 @@ def analyze_all_timeframes(ticker):
     1dk, 15dk, 30dk, 1s, 1g, 3g, 1h, 1a, 3a, 1y, 3y, 5y ve 10y olmak üzere
     13 farklı zaman diliminde trend, değişim, RSI ve destek/direnç analizi yapar.
     """
-    # Yahoo Finance'ten maksimum veriyi çekip zaman dilimlerini türetiyoruz (hızlı ve bloklanmaz)
+    # Fetch maximum data from Yahoo Finance and derive timeframes (fast and non-blocking)
     timeframes_spec = [
         ("1 Dakikalık (1m)", "1d", "1m", 1),
         ("15 Dakikalık (15m)", "5d", "15m", 1),
@@ -164,11 +164,11 @@ def analyze_all_timeframes(ticker):
                 results.append(f"• {label}: Yetersiz veri")
                 continue
 
-            # Çoklu periyot gruplaması (3g, 1y, 3y, 5y, 10y için)
+            # Multi-period grouping (for 3d, 1y, 3y, 5y, 10y)
             if step > 1 and interval == "1d":
                 df = df.iloc[::step]
             elif step > 1 and interval == "1mo":
-                # Son N aylık pencere performansı
+                # Last N-month window performance
                 if len(df) >= step:
                     start_p = df["Close"].iloc[-step]
                     end_p = df["Close"].iloc[-1]
@@ -195,7 +195,7 @@ def analyze_all_timeframes(ticker):
             sma = close.rolling(window=min(20, len(close))).mean().iloc[-1]
             trend = "Yükseliş (SMA Üstü)" if last_c > sma else "Düşüş (SMA Altı)"
 
-            # Kısa RSI hesabı
+            # Short RSI calculation
             delta = close.diff()
             gain = (delta.where(delta > 0, 0)).rolling(window=min(14, len(close))).mean()
             loss = (-delta.where(delta < 0, 0)).rolling(window=min(14, len(close))).mean()
@@ -323,10 +323,10 @@ def fetch_single_ticker(symbol):
 
         roe_str = f"%{roe * 100:.2f}" if isinstance(roe, (int, float)) else "Veri Yok"
 
-        # 13 Zaman Dilimi Teknik Analiz
+        # 13-Timeframe Technical Analysis
         multi_tf_report = analyze_all_timeframes(ticker)
 
-        # Çoklu Kaynaktan Güncel Haberler
+        # Latest News from Multiple Sources
         multi_news_report = fetch_multi_source_news(symbol, company_name)
 
         summary = (
@@ -504,7 +504,7 @@ def chat_respond(text_input, audio_input, image_input, pdf_input, visual_page_nu
 
     return "", None, None, None, chat_history, audio_out
 
-# Gradio Sohbet Arayüzü
+# Gradio Chat Interface
 with gr.Blocks(title="Kişisel Borsa & Finans AI Asistanı", theme=gr.themes.Soft()) as demo:
     gr.Markdown("# 📈 Kişisel Borsa & Finans Yapay Zeka Asistanı")
     gr.Markdown("13 zaman dilimi (1dk–10y), çoklu kaynak haber akışı ve 2 aylık senaryo bazlı fiyat tahmini (YTD) aktif.")
