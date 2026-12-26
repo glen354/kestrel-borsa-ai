@@ -1,7 +1,7 @@
 import base64
 import os
 
-# 1. KestreL.png okuma
+# 1. Read KestreL.png
 png_b64 = ""
 for fname in ["KestreL.png", "kestrel.png", "Kestrel.png"]:
     if os.path.exists(fname):
