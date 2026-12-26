@@ -8,9 +8,11 @@ import pandas as pd
 import numpy as np
 import mplfinance as mpf
 
-OUTPUT_JSONL = "borsa_vision_dataset_v2.jsonl"
-CHART_DIR = "grafikler_v2"
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUTPUT_JSONL = os.path.join(BASE_DIR, "datasets", "borsa_vision_dataset_v2.jsonl")
+CHART_DIR = os.path.join(BASE_DIR, "grafikler_v2")
 os.makedirs(CHART_DIR, exist_ok=True)
+os.makedirs(os.path.dirname(OUTPUT_JSONL), exist_ok=True)
 
 # Expanded stock list (US Tech/Semiconductors + BIST Industrials/Banking/Aviation)
 TICKERS = [
@@ -170,7 +172,7 @@ for ticker, name in TICKERS:
                 "instruction": "Sen TradingView mum grafiklerini, SMA hareketli ortalamalarını ve alt paneldeki RSI(14) göstergesini profesyonelce okuyan uzman bir borsa analistisin.",
                 "input": f"Ekteki {name} ({ticker}) {label} mum grafiğini teknik göstergeler, destek-direnç seviyeleri ve 2 aylık senaryo açısından analiz et.",
                 "output": output_text,
-                "image": img_path
+                "image": f"grafikler_v2/{safe_ticker}_{code}.png"
             })
 
         except Exception as e:
@@ -180,8 +182,9 @@ print(f"\n2/3: Toplam {chart_count} adet TradingView + RSI panelli YENİ grafik 
 
 # Include old text data (rows without images in borsa_vision_dataset.jsonl)
 text_records = []
-if os.path.exists("borsa_vision_dataset.jsonl"):
-    with open("borsa_vision_dataset.jsonl", "r", encoding="utf-8") as f:
+OLD_VISION_JSONL = os.path.join(BASE_DIR, "datasets", "borsa_vision_dataset.jsonl")
+if os.path.exists(OLD_VISION_JSONL):
+    with open(OLD_VISION_JSONL, "r", encoding="utf-8") as f:
         for line in f:
             if line.strip():
                 item = json.loads(line)
