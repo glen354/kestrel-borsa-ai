@@ -1,25 +1,28 @@
 Copyright (c) 2026 glen354. All Rights Reserved.
 
-PROPRIETARY AND NON-COMMERCIAL USE NOTICE
+NON-COMMERCIAL USE AND COMMERCIAL LICENSING NOTICE
 
-This repository and its source code, scripts, documentation, assets, and
-associated datasets (collectively, the "Software") are made publicly visible
-solely for viewing and personal, non-commercial educational or research
-evaluation.
+1. Permitted Non-Commercial Use
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this repository and its source code, scripts, documentation, assets, and
+associated datasets (collectively, the "Software") to download, view, copy,
+modify, build upon, and redistribute the Software strictly for NON-COMMERCIAL
+purposes (such as personal use, learning, education, research, or open
+non-monetized projects), provided that the copyright notice above and this
+notice are included in all copies or substantial portions of the Software.
 
-NO COMMERCIAL LICENSE IS GRANTED. You may NOT use, copy, modify, merge,
-publish, distribute, sublicense, sell, or incorporate any portion of the
-Software (including derivative works built on top of it) into any commercial
-product, service, SaaS offering, or revenue-generating project without first
-obtaining a separate, signed written commercial license agreement from the
-copyright holder.
+2. Commercial Use Restriction
+You may NOT sell, resell, monetize, sublicense for a fee, offer as a paid
+service/SaaS, or incorporate the Software (or any derivative work based on
+or built upon the Software) into any commercial or revenue-generating product
+or service without first obtaining a separate, signed written commercial
+license agreement from the copyright holder.
 
-Commercial licensing, including royalty fees or revenue-sharing terms, is
-subject to negotiation and a separate written contract with the copyright
-holder (via GitHub: https://github.com/glen354/kestrel-borsa-ai).
+Commercial licensing — including royalty fees or revenue-sharing terms — must
+be negotiated separately in writing with the copyright holder
+(via GitHub: https://github.com/glen354/kestrel-borsa-ai).
 
-DISCLAIMER OF WARRANTY AND LIABILITY
-
+3. Disclaimer of Warranty and Liability
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
