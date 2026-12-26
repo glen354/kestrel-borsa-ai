@@ -52,7 +52,7 @@ Analiz yaparken mutlaka şu sırayı takip et:
 3. Karakter Sentezi (Kendi seçtiğin persona tonuna ve bakış açına göre keskin/net bir sonuçla bağla).
 """
 
-# Ayarlar
+# Settings
 BASE_MODEL_ID = "Qwen/Qwen2-VL-7B-Instruct"
 LORA_PATH = "./my_borsa_vision_lora"
 TTS_VOICE = "tr-TR-AhmetNeural"
@@ -786,7 +786,7 @@ def chat_respond(text_input, audio_input, image_input, pdf_input, visual_page_nu
     return "", None, None, None, chat_history, audio_out
 
 # ==========================================
-# ÖZEL MASAÜSTÜ ARAYÜZÜ SUNUCUSU (FastAPI)
+# CUSTOM DESKTOP UI SERVER (FastAPI)
 # ==========================================
 web_app = FastAPI()
 
